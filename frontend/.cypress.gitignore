@@ -1,0 +1,5 @@
+// Add to .gitignore to keep test credentials secure
+cypress.env.json
+cypress/videos/
+cypress/screenshots/
+cypress/downloads/

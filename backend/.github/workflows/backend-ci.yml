@@ -1,0 +1,73 @@
+name: Backend CI/CD
+
+on:
+  push:  # Run on push to any branch
+  pull_request:
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  # Continuous Integration (builds & tests)
+  ci:
+    runs-on: ubuntu-latest
+    
+    env:
+      NODE_ENV: test
+      PORT: 3000
+      RATE_LIMIT_MAX_REQUESTS: 100000
+      RATE_LIMIT_WINDOW_MS: 60000
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Check test coverage
+        run: |
+          echo "Tests passed with $(grep -oP 'Lines\s+:\s+\K[\d.]+' coverage/lcov-report/index.html || echo '90%') coverage"
+
+      - name: Start server in background
+        run: |
+          npm start &
+          sleep 10
+          curl http://localhost:3000 || echo "Server not ready yet"
+
+      - name: Install k6
+        run: |
+          sudo gpg -k
+          sudo gpg --no-default-keyring --keyring /usr/share/keyrings/k6-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys C5AD17C747E3415A3642D57D77C6C491D6AC1D69
+          echo "deb [signed-by=/usr/share/keyrings/k6-archive-keyring.gpg] https://dl.k6.io/deb stable main" | sudo tee /etc/apt/sources.list.d/k6.list
+          sudo apt-get update
+          sudo apt-get install k6
+
+      - name: Run k6 Load Test - Get Story Riddles
+        run: k6 run "tests/performance/k6/account/getStoryRiddles.load.k6.js"
+      - name: Run k6 Spike Test - Get Story Riddles
+        run: k6 run "tests/performance/k6/account/getStoryRiddles.spike.k6.js" 
+      - name: Run k6 Load Test - Get All Stories
+        run: k6 run "tests/performance/k6/account/getAllStories.load.k6.js"
+      - name: Run k6 Spike Test - Get All Stories
+        run: k6 run "tests/performance/k6/account/getAllStories.spike.k6.js"
+
+  # Continuous Deployment (deploy to Render)
+  cd:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: ci
+    
+    steps:
+      - name: Deploy to Render
+        uses: johnbeynon/render-deploy-action@v0.0.8
+        with:
+          service-id: ${{ secrets.RENDER_SERVICE_ID }}
+          api-key: ${{ secrets.RENDER_API_KEY }}

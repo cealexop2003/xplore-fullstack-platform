@@ -1,0 +1,278 @@
+### Xplore API Test Collection
+### Use this with VS Code REST Client extension or similar tools
+
+@baseUrl = http://localhost:3000/api
+@accountId = 2
+@solverId = 3
+@storyId = 1
+@riddleId = 1
+@panelId = 1
+@answerId = 1
+@hintId = 1
+@invitationId = 1
+
+### Health Check
+GET {{baseUrl}}/health
+
+### ===== ACCOUNT ROUTES =====
+
+### FR10: Update User Role to Gamemaster
+PUT {{baseUrl}}/account/{{accountId}}
+Content-Type: application/json
+
+{
+  "role": "gamemaster"
+}
+
+### FR10: Update User Role to Solver
+PUT {{baseUrl}}/account/{{solverId}}
+Content-Type: application/json
+
+{
+  "role": "solver"
+}
+
+### Delete Account (CRUD completeness)
+DELETE {{baseUrl}}/account/5
+
+### ===== STORY ROUTES =====
+
+### FR11: Get All Stories
+GET {{baseUrl}}/account/{{accountId}}/story
+
+### FR11: Get Specific Story
+GET {{baseUrl}}/account/{{accountId}}/story/{{storyId}}
+
+### ===== PANEL ROUTES =====
+
+### FR27: Get All Panels for Story
+GET {{baseUrl}}/account/{{accountId}}/story/{{storyId}}/panel
+
+### FR13 & FR27: Get Specific Panel
+GET {{baseUrl}}/account/{{accountId}}/story/{{storyId}}/panel/{{panelId}}
+
+### ===== RIDDLE ROUTES =====
+
+### FR24: Get All Riddles (Gamemaster)
+GET {{baseUrl}}/account/{{accountId}}/riddle
+
+### FR22: Create Custom Riddle (Gamemaster)
+POST {{baseUrl}}/account/{{accountId}}/story/{{storyId}}/riddle
+Content-Type: application/json
+
+{
+  "role": "gamemaster",
+  "riddle": {
+    "riddle_type": "custom",
+    "riddle_content": "I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",
+    "correct_answer": "map",
+    "answered": false,
+    "hints": [
+      "Think about representations",
+      "It shows locations",
+      "Used for navigation"
+    ]
+  }
+}
+
+### FR30: Update/Integrate Riddle
+PUT {{baseUrl}}/account/{{accountId}}/story/{{storyId}}/riddle/{{riddleId}}
+Content-Type: application/json
+
+{
+  "riddle_type": "custom",
+  "riddle_content": "Updated riddle content",
+  "correct_answer": "updated answer",
+  "hints": ["New hint 1", "New hint 2"]
+}
+
+### ===== ANSWER ROUTES =====
+
+### FR12: Submit Correct Answer (Solver)
+POST {{baseUrl}}/account/{{solverId}}/story/{{storyId}}/riddle/{{riddleId}}/answer
+Content-Type: application/json
+
+{
+  "role": "solver",
+  "answer": {
+    "answerText": "echo",
+    "attemptNumber": 1,
+    "hintsUsed": 0
+  }
+}
+
+### FR12: Submit Wrong Answer (Solver)
+POST {{baseUrl}}/account/{{solverId}}/story/{{storyId}}/riddle/{{riddleId}}/answer
+Content-Type: application/json
+
+{
+  "role": "solver",
+  "answer": {
+    "answerText": "wrong answer",
+    "attemptNumber": 1,
+    "hintsUsed": 0
+  }
+}
+
+### FR23: Get All Answers (Gamemaster)
+GET {{baseUrl}}/account/{{accountId}}/answer
+
+### FR23: Get Specific Answer (Gamemaster)
+GET {{baseUrl}}/account/{{accountId}}/answer/{{answerId}}
+
+### FR14: Check Answer Correctness
+PUT {{baseUrl}}/answer/{{answerId}}
+
+### ===== HINT ROUTES =====
+
+### FR17: Get Hint (Solver)
+GET {{baseUrl}}/account/{{solverId}}/story/{{storyId}}/riddle/{{riddleId}}/hint/{{hintId}}
+
+### ===== INVITATION ROUTES =====
+
+### Get All Invitations for User
+GET {{baseUrl}}/account/{{accountId}}/invitation
+
+### FR21: Create Invitation (Gamemaster)
+POST {{baseUrl}}/account/{{accountId}}/invitation
+Content-Type: application/json
+
+{
+  "role": "gamemaster",
+  "Invitation": {
+    "to": 4,
+    "storyId": 1,
+    "status": "PENDING",
+    "message": "Join me in solving The Mystery of Mr. X!"
+  }
+}
+
+### FR29: Accept Invitation (Solver)
+PUT {{baseUrl}}/account/{{solverId}}/invitation/{{invitationId}}
+Content-Type: application/json
+
+{
+  "status": "ACCEPTED"
+}
+
+### FR29: Reject/Decline Invitation (Solver)
+PUT {{baseUrl}}/account/{{solverId}}/invitation/2
+Content-Type: application/json
+
+{
+  "status": "REJECTED"
+}
+
+### ===== TEST SCENARIOS =====
+
+### Scenario 1: Solver Flow - Complete a Riddle
+### 1. Get story
+GET {{baseUrl}}/account/3/story/1
+
+### 2. View first panel
+GET {{baseUrl}}/account/3/story/1/panel/1
+
+### 3. Submit wrong answer
+POST {{baseUrl}}/account/3/story/1/riddle/1/answer
+Content-Type: application/json
+
+{
+  "role": "solver",
+  "answer": {
+    "answerText": "sound",
+    "attemptNumber": 1
+  }
+}
+
+### 4. Get hint
+GET {{baseUrl}}/account/3/story/1/riddle/1/hint/1
+
+### 5. Submit correct answer
+POST {{baseUrl}}/account/3/story/1/riddle/1/answer
+Content-Type: application/json
+
+{
+  "role": "solver",
+  "answer": {
+    "answerText": "echo",
+    "attemptNumber": 2,
+    "hintsUsed": 1
+  }
+}
+
+### Scenario 2: Gamemaster Flow - Create and Manage Story
+### 1. Update role to gamemaster
+PUT {{baseUrl}}/account/1
+Content-Type: application/json
+
+{
+  "role": "gamemaster"
+}
+
+### 2. View all stories
+GET {{baseUrl}}/account/1/story
+
+### 3. Browse all panels of a story
+GET {{baseUrl}}/account/1/story/1/panel
+
+### 4. Create custom riddle
+POST {{baseUrl}}/account/1/story/1/riddle
+Content-Type: application/json
+
+{
+  "role": "gamemaster",
+  "riddle": {
+    "riddle_type": "custom",
+    "riddle_content": "The more you take away, the larger it becomes. What is it?",
+    "correct_answer": "hole",
+    "answered": false
+  }
+}
+### Get Riddles for Specific Story (Our New Endpoint)
+GET {{baseUrl}}/account/{{accountId}}/story/{{storyId}}/riddle
+
+### 5. Invite solver
+POST {{baseUrl}}/account/1/invitation
+Content-Type: application/json
+
+{
+  "role": "gamemaster",
+  "Invitation": {
+    "to": 4,
+    "storyId": 1,
+    "message": "I challenge you to solve my custom riddles!"
+  }
+}
+
+### 6. View solver answers
+GET {{baseUrl}}/account/1/answer
+
+### ===== ERROR TESTING =====
+
+### Test 404 - Invalid Route
+GET {{baseUrl}}/invalid-route
+
+### Test 404 - Non-existent Resource
+GET {{baseUrl}}/account/999/story
+
+### Test 400 - Invalid ID Format
+GET {{baseUrl}}/account/abc/story
+
+### Test 400 - Missing Required Field
+POST {{baseUrl}}/account/1/story/1/riddle
+Content-Type: application/json
+
+{
+  "role": "gamemaster",
+  "riddle": {
+    "riddle_type": "custom"
+  }
+}
+
+### Test 400 - Invalid Role
+PUT {{baseUrl}}/account/1
+Content-Type: application/json
+
+{
+  "role": "invalid_role"
+}

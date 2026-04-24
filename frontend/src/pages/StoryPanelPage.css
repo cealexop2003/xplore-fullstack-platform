@@ -1,0 +1,952 @@
+/* Story Panel Page Styles */
+
+.story-panel-page {
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 25%, #ffffff 100%);
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.story-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 1.25rem 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  transition: all 0.3s ease;
+}
+
+.story-header:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12), 0 2px 5px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.panel-indicator {
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 0.75rem 1.25rem;
+  border-radius: 25px;
+  box-shadow: 0 3px 12px rgba(102, 126, 234, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.panel-indicator:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.story-panel-container {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: var(--spacing-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.story-panel-main {
+  min-width: 0;
+}
+
+.story-panel {
+  background: linear-gradient(145deg, #ffffff 0%, #fafbfc 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(102, 126, 234, 0.1);
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.story-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  opacity: 0.8;
+}
+
+.story-panel:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.story-panel h2 {
+  margin: 0;
+  padding: 2rem 2.5rem 1.5rem;
+  font-size: 1.875rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.story-panel h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 1px;
+}
+
+.story-panel-hero {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.story-panel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-panel-content {
+  padding: var(--spacing-xl);
+}
+
+.story-panel-title {
+  font-size: 2.5rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.story-panel-description {
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
+  line-height: 1.8;
+}
+
+.story-panel-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+.story-info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.story-info-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xs);
+}
+
+.story-info-value {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.story-difficulty {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.story-difficulty.easy {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+}
+
+.story-difficulty.medium {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: var(--color-warning);
+}
+
+.story-difficulty.hard {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: var(--color-error);
+}
+
+.story-panel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.story-panel-sidebar {
+  position: sticky;
+  top: var(--spacing-lg);
+}
+
+.story-summary {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.story-panel-loading,
+.story-panel-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.story-panel-error h2 {
+  margin-bottom: var(--spacing-md);
+  color: var(--color-error);
+}
+
+.story-panel-error p {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .story-panel-container {
+    grid-template-columns: 1fr;
+  }
+
+  .story-panel-sidebar {
+    position: static;
+  }
+
+  .story-panel-hero {
+    height: 200px;
+  }
+
+  .story-panel-title {
+    font-size: 1.75rem;
+  }
+
+  .story-panel-info {
+    grid-template-columns: 1fr;
+  }
+
+  .story-panel-content {
+    padding: var(--spacing-lg);
+  }
+}
+
+/* Panel with Riddle Layout */
+.panel-with-riddle {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 0;
+  align-items: stretch;
+  height: 100%;
+}
+
+.panel-content {
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  margin: 0;
+  border-radius: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+}
+
+/* Panel Image Styles */
+.panel-image {
+  width: 100%;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  transition: all 0.3s ease;
+  position: relative;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+  margin: 0;
+}
+
+.panel-image::before {
+  display: none;
+}
+
+.panel-image img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  min-height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+  border: none;
+}
+
+.panel-image:hover img {
+  transform: scale(1.01);
+}
+
+/* Image Placeholder Styles */
+.panel-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: none;
+  border-bottom: 2px dashed #cbd5e1;
+  border-radius: 0;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.panel-image-placeholder:hover {
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  border-bottom-color: #667eea;
+}
+
+.placeholder-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.panel-image-placeholder:hover .placeholder-icon {
+  opacity: 0.6;
+  transform: scale(1.05);
+}
+
+.placeholder-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.2px;
+}
+
+.placeholder-subtext {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  text-align: center;
+  font-style: italic;
+}
+
+/* Panel Text Content */
+.panel-text-content {
+  flex: 1;
+  padding: 2rem 2.5rem;
+  background: white;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.panel-text-content p {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: #2d3748;
+  font-weight: 500;
+  text-align: justify;
+  letter-spacing: 0.2px;
+}
+
+/* Riddles Section Styles - Compact Design */
+.riddles-section {
+  position: sticky;
+  top: 1rem;
+  padding: 2rem 1rem 1rem 2rem;
+  border-left: 1px solid #e5e7eb;
+  background: #f8fafc;
+  height: 100%;
+  min-height: calc(100vh - 200px);
+}
+
+.riddle-card-compact {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  border: 2px solid #e5e7eb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  width: 100%;
+  animation: slideInRight 0.6s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.riddle-card-compact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  background-size: 200% 100%;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.riddle-card-compact:hover {
+  border-color: #667eea;
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2), 0 4px 10px rgba(102, 126, 234, 0.1);
+  transform: translateY(-5px) scale(1.02);
+}
+
+.riddle-header-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.04), rgba(118, 75, 162, 0.04));
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.riddle-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.riddle-icon-compact {
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  transition: transform 0.3s ease;
+}
+
+.riddle-card-compact:hover .riddle-icon-compact {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.riddle-meta-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.riddle-badge {
+  display: inline-block;
+  padding: 0.4rem 0.875rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  box-shadow: 0 3px 10px rgba(102, 126, 234, 0.3);
+  width: fit-content;
+  position: relative;
+  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.riddle-badge::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: translate(-50%, -50%);
+  transition: all 0.5s ease;
+}
+
+.riddle-card-compact:hover .riddle-badge {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.riddle-card-compact:hover .riddle-badge::after {
+  width: 150px;
+  height: 150px;
+}
+
+.riddle-id {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.riddle-status-compact {
+  display: flex;
+  align-items: center;
+}
+
+.status-solved {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+  color: #059669;
+  border: 1.5px solid #10b981;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  animation: slideInLeft 0.4s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.status-solved::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.status-failed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.1));
+  color: #dc2626;
+  border: 1.5px solid #ef4444;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  animation: slideInLeft 0.4s ease-out;
+}
+
+.riddle-content-compact {
+  padding: 1.5rem;
+}
+
+.riddle-content-compact p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.riddle-image-compact {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.riddle-image-compact img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.riddle-image-compact img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.riddle-action-compact {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.solve-riddle-btn {
+  font-size: 1rem;
+  padding: 0.75rem 1.75rem;
+  font-weight: 600;
+  border-radius: 10px;
+  max-width: 280px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.solve-riddle-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.solve-riddle-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.35);
+}
+
+.solve-riddle-btn:hover:not(:disabled)::before {
+  width: 300px;
+  height: 300px;
+}
+
+.solve-riddle-btn:active:not(:disabled) {
+  transform: translateY(0) scale(1);
+}
+
+.no-riddles-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  animation: slideInRight 0.5s ease-out;
+}
+
+.no-riddles-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2, #667eea);
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease infinite;
+}
+
+.no-riddles-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.no-riddles-icon {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.12));
+  animation: float 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.no-riddles-card:hover .no-riddles-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.no-riddles-card h4 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.3px;
+}
+
+.no-riddles-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #64748b;
+  font-weight: 500;
+  max-width: 300px;
+}
+
+.panel-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 2.5rem;
+  background: linear-gradient(145deg, #f8fafc 0%, #ffffff 100%);
+  border-top: 1px solid #e5e7eb;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.panel-navigation::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #667eea, transparent);
+}
+
+.panel-navigation button {
+  font-weight: 700;
+  padding: 0.875rem 1.75rem;
+  min-width: 140px;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-size: 0.9rem;
+}
+
+.panel-navigation button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 1024px) {
+  .panel-with-riddle {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .riddles-section {
+    position: static;
+    max-width: 100%;
+    margin: 0;
+    border-left: none;
+    border-top: 1px solid #e5e7eb;
+    padding: 1rem;
+    min-height: auto;
+  }
+  
+  .panel-image img {
+    max-height: 250px;
+    min-height: 180px;
+  }
+  
+  .panel-image-placeholder {
+    height: 180px;
+  }
+  
+  .placeholder-icon {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .story-panel-page {
+    padding: 1.5rem 1rem;
+  }
+
+  .story-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .panel-indicator {
+    text-align: center;
+  }
+
+  .story-panel h2 {
+    font-size: 1.5rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .panel-content {
+    gap: 0;
+  }
+  
+  .panel-text-content {
+    padding: 1.5rem;
+  }
+  
+  .panel-image img {
+    max-height: 200px;
+    min-height: 150px;
+  }
+  
+  .panel-image-placeholder {
+    height: 150px;
+  }
+  
+  .placeholder-icon {
+    font-size: 2rem;
+  }
+  
+  .placeholder-text {
+    font-size: 0.9rem;
+  }
+  
+  .placeholder-subtext {
+    font-size: 0.75rem;
+  }
+
+  .panel-text-content p {
+    font-size: 1rem;
+  }
+
+  .panel-navigation {
+    padding: 1.25rem 1.5rem;
+    flex-direction: column;
+  }
+
+  .panel-navigation button {
+    max-width: 100%;
+  }
+  
+  .riddles-section {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .story-panel-page {
+    padding: 1rem 0.75rem;
+  }
+
+  .story-panel h2 {
+    font-size: 1.25rem;
+    padding: 1rem;
+  }
+
+  .panel-content {
+    gap: 0;
+  }
+  
+  .panel-text-content {
+    padding: 1.25rem;
+  }
+  
+  .panel-image img {
+    max-height: 180px;
+    min-height: 120px;
+  }
+  
+  .panel-image-placeholder {
+    height: 120px;
+  }
+  
+  .placeholder-icon {
+    font-size: 1.5rem;
+  }
+  
+  .placeholder-text {
+    font-size: 0.85rem;
+  }
+  
+  .placeholder-subtext {
+    font-size: 0.7rem;
+  }
+
+  .panel-text-content p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .riddle-header-compact {
+    padding: 1rem;
+  }
+
+  .riddle-content-compact {
+    padding: 1.25rem;
+  }
+
+  .riddle-action-compact {
+    padding: 0 1.25rem 1.25rem;
+  }
+  
+  .riddles-section {
+    padding: 0.5rem;
+  }
+}
+

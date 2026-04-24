@@ -1,0 +1,171 @@
+/* Role Selection Page Styles */
+
+.role-selection-page {
+  min-height: 100vh;
+  padding: var(--spacing-2xl) var(--spacing-md);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-selection-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  color: white;
+}
+
+.role-selection-header h1 {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+  color: white;
+}
+
+.role-selection-subtitle {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.role-selection-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-2xl);
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.role-card-wrapper {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.role-card-wrapper.selected {
+  transform: scale(1.02);
+}
+
+.role-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+}
+
+.role-card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-4px);
+}
+
+.role-card-wrapper.selected .role-card {
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.role-card-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.role-card-title {
+  font-size: 1.75rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.role-card-description {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+  flex-grow: 1;
+}
+
+.role-features {
+  margin-bottom: var(--spacing-lg);
+}
+
+.role-features-label {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.role-features-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.role-features-list li {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.role-features-list li::before {
+  content: '✓';
+  display: inline-block;
+  margin-right: var(--spacing-sm);
+  color: var(--color-success);
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .role-selection-page {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .role-selection-header h1 {
+    font-size: 2rem;
+  }
+
+  .role-selection-subtitle {
+    font-size: 1rem;
+  }
+
+  .role-selection-container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .role-card {
+    padding: var(--spacing-lg);
+  }
+
+  .role-card-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .role-selection-page {
+    padding: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  .role-selection-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .role-card {
+    padding: var(--spacing-md);
+  }
+
+  .role-card-title {
+    font-size: 1.25rem;
+  }
+
+  .role-card-description {
+    font-size: 0.9rem;
+  }
+}

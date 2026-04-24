@@ -1,0 +1,77 @@
+{
+  "name": "xplore-backend",
+  "version": "1.0.0",
+  "description": "Educational storytelling Web Application - Backend API inspired by 'Ποιός σκότωσε τον κ. Χ;'",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "c8 ava --serial",
+    "test:watch": "ava --watch"
+  },
+  "ava": {
+    "files": [
+      "tests/**/*.test.js"
+    ]
+  },
+  "c8": {
+    "all": true,
+    "include": [
+      "src/middleware/**/*.js",
+      "src/controllers/**/*.js",
+      "src/services/**/*.js",
+      "src/utils/**/*.js",
+      "src/models/**/*.js"
+    ],
+    "exclude": [
+      "tests/**",
+      "node_modules/**",
+      "coverage/**"
+    ],
+    "reporter": [
+      "text",
+      "text-summary",
+      "lcov",
+      "html"
+    ]
+  },
+  "keywords": [
+    "education",
+    "storytelling",
+    "riddles",
+    "interactive",
+    "learning",
+    "gamification",
+    "educational-games"
+  ],
+  "author": "Xplore API Team xplore-team@ece.auth.gr",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mileoudi/XploreBackend.git"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.3",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "ava": "^6.4.1",
+    "c8": "^10.1.3",
+    "mongodb-memory-server": "^9.1.6",
+    "sinon": "^21.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

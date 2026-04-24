@@ -1,0 +1,12 @@
+/* Hint Modal Styles */
+
+.hint-modal {
+  max-width: 500px;
+}
+
+.hint-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  margin: 0;
+}

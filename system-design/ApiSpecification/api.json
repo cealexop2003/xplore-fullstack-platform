@@ -1,0 +1,1014 @@
+{
+  "openapi": "3.0.4",
+  "info": {
+    "title": "Swagger Xplore - OpenAPI 3.0",
+    "description": "This is a sample API definition for the \"Xplore\" application, developed as part of a university project and based on the OpenAPI 3.0.4 specification.\n\nXplore is an educational storytelling Web Application. Making education fun through interactive learning (inspired by the bestselling graphic novel \"Ποιός σκότωσε τον κ. Χ;\").\n\nIn this version of the API, we follow a design-first approach and aim to cover key features and user stories identified during the early analysis and requirements phase.\n\nSome useful links:\n- [The Xplore App repository](https://github.com/dimileou/Software-Engineering-Project)\n- [The source API definition for the Xplore App](https://github.com/dimileou/Software-Engineering-Project/tree/main/Swagger)",
+    "termsOfService": "https://swagger.io/terms/",
+    "contact": {
+      "name": "Xplore API Team",
+      "email": "xplore-team@ece.auth.gr"
+    },
+    "license": {
+      "name": "Apache 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version": "1.0.0"
+  },
+  "externalDocs": {
+    "description": "Learn more about the Swagger & OpenAPI Specification",
+    "url": "https://swagger.io"
+  },
+  "servers": [
+    {
+      "url": "https://localhost:3000/api",
+      "description": "Local development server"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Account": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "exists": {
+            "type": "boolean",
+            "description": "Indicates if the gamemaster account already exists."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "gamemaster",
+              "solver"
+            ]
+          },
+          "choosen_story": {
+            "$ref": "#/components/schemas/Story"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "password",
+          "email",
+          "role",
+          "exists",
+          "choosen_story"
+        ]
+      },
+      "GamemasterAccount": {
+        "type": "object",
+        "properties": {
+          "invited_solvers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SolverAccount"
+            },
+            "description": "List of solvers invited by the gamemaster"
+          }
+        },
+        "required": [
+          "invited_solvers"
+        ]
+      },
+      "SolverAccount": {
+        "type": "object",
+        "properties": {
+          "invited": {
+            "type": "boolean"
+          },
+          "used_hints": {
+            "type": "integer",
+            "description": "Number of hints used by the solver"
+          }
+        },
+        "required": [
+          "invited",
+          "used_hints"
+        ]
+      },
+      "Story": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "chosen": {
+            "type": "boolean"
+          },
+          "panels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Panel"
+            }
+          },
+          "riddles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Riddle"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "chosen",
+          "panels",
+          "riddles"
+        ]
+      },
+      "Panel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "string",
+            "format": "binary"
+          }
+        },
+        "required": [
+          "id",
+          "content"
+        ]
+      },
+      "Riddle": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "riddle_type": {
+            "type": "string",
+            "enum": [
+              "custom",
+              "default",
+              "database"
+            ]
+          },
+          "answered": {
+            "type": "boolean"
+          },
+          "riddle_content": {
+            "type": "string"
+          },
+          "correct_answer": {
+            "type": "string",
+            "description": "The correct answer to the riddle"
+          }
+        },
+        "required": [
+          "id",
+          "riddle_type",
+          "answered",
+          "riddle_content"
+        ]
+      },
+      "Answer": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "riddle": {
+            "$ref": "#/components/schemas/Riddle"
+          },
+          "solver": {
+            "$ref": "#/components/schemas/SolverAccount"
+          },
+          "answerText": {
+            "type": "string"
+          },
+          "isCorrect": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "riddle",
+          "solver",
+          "answerText"
+        ]
+      },
+      "Hint": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "riddle": {
+            "$ref": "#/components/schemas/Riddle"
+          },
+          "accepted": {
+            "type": "boolean"
+          },
+          "hint_content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "riddle",
+          "hint_content",
+          "id"
+        ]
+      },
+      "Invitation": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "$ref": "#/components/schemas/GamemasterAccount"
+          },
+          "to": {
+            "$ref": "#/components/schemas/SolverAccount"
+          },
+          "status": {
+            "type": "string",
+            "description": "Indicates whether the Invitation has been accepted, rejected, or is still pending by the SolverAccount.",
+            "enum": [
+              "PENDING",
+              "ACCEPTED",
+              "REJECTED"
+            ]
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "status"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/account/{id}/story/{story-id}/panel": {
+      "get": {
+        "description": "FR27: The gamemaster must be able to browse every panel of the story(Going back and forth through the story panels)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "story-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "All the panels for the given story"
+          },
+          "404": {
+            "description": "Story not found"
+          }
+        }
+      }
+    },
+    "/account/{id}/invitation/{invitation-id}": {
+      "put": {
+        "description": "FR29: The solver must be able to accept/decline the gamemaster's invitation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "invitation-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "$ref": "#/components/schemas/GamemasterAccount",
+                    "description": "The gamemaster who sent the invitation"
+                  },
+                  "to": {
+                    "$ref": "#/components/schemas/SolverAccount",
+                    "description": "The solver who received the invitation"
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "Indicates if the invitation was accepted or declined",
+                    "enum": [
+                      "PENDING",
+                      "ACCEPTED",
+                      "DECLINED"
+                    ]
+                  }
+                },
+                "required": [
+                  "from",
+                  "to",
+                  "status"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Invitation response recorded successfully"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "404": {
+            "description": "Invitation not found"
+          }
+        }
+      }
+    },
+    "/account/{id}/story/{story-id}/riddle/{riddle-id}": {
+      "put": {
+        "description": "FR30: The gamemaster must be able to integrate the custom riddle to the story(After the custom riddle is created)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "story-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "riddle-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "description": "Identifier for the custom riddle"
+                  },
+                  "riddle_type": {
+                    "type": "string",
+                    "description": "Type of the riddle",
+                    "enum": [
+                      "custom",
+                      "default",
+                      "database"
+                    ]
+                  },
+                  "answered": {
+                    "type": "boolean",
+                    "description": "Indicates if the riddle has been answered"
+                  },
+                  "riddle_content": {
+                    "type": "string",
+                    "description": "Content of the riddle, which can be text."
+                  },
+                  "hints": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Optional hints for the solver"
+                  }
+                },
+                "required": [
+                  "id",
+                  "role",
+                  "riddle_type",
+                  "answered",
+                  "riddle_content"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Riddle updated successfully"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "404": {
+            "description": "Riddle or Story not found"
+          }
+        }
+      }
+    },
+    "/account/{id}/story/{story-id}/riddle": {
+      "post": {
+        "description": "FR22: The gamemaster must be able to create a custom riddle",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "story-id",
+            "in": "path",
+            "description": "Story ID to which the riddle belongs",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Riddle object that is created",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "gamemaster"
+                    ],
+                    "description": "User role (must be 'gamemaster' to create a riddle)"
+                  },
+                  "riddle": {
+                    "$ref": "#/components/schemas/Riddle"
+                  }
+                },
+                "required": [
+                  "role",
+                  "riddle"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Riddle created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Riddle"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/account/{id}/answer/{answer-id}": {
+      "get": {
+        "description": "FR23: The gamemaster must be able to view the invited solvers' answers",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "answer-id",
+            "in": "path",
+            "description": "ID of the answer to retrieve",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Answer found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: Only gamemaster can view answers"
+          },
+          "404": {
+            "description": "Answer not found"
+          }
+        }
+      }
+    },
+    "/account/{id}/answer": {
+      "get": {
+        "description": "FR23: The gamemaster must be able to view the invited solvers' answers",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Answer"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: Only gamemaster can view answers"
+          },
+          "404": {
+            "description": "No answers found"
+          }
+        }
+      }
+    },
+    "/account/{id}/riddle": {
+      "get": {
+        "description": "FR24: The gamemaster must be able to request riddles from the Database",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of riddles retrieved from the database",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Riddle"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: Only gamemaster can access riddles"
+          },
+          "404": {
+            "description": "No riddles found"
+          }
+        }
+      }
+    },
+    "/account/{id}/story": {
+      "get": {
+        "description": "FR11: The user must be able to choose the desired story",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of stories",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Story"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No stories found"
+          }
+        }
+      }
+    },
+    "/account/{id}/story/{story-id}": {
+      "get": {
+        "description": "FR11: The user must be able to choose the desired story",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "story-id",
+            "in": "path",
+            "description": "Story ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Story found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Story"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No stories found"
+          }
+        }
+      }
+    },
+    "/account/{id}/story/{story-id}/riddle/{riddle-id}/answer": {
+      "post": {
+        "description": "FR12: The solver must be able to submit an answer to the riddle",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "story-id",
+            "in": "path",
+            "description": "Story ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "riddle-id",
+            "in": "path",
+            "description": "Riddle ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Answer object that is created",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "solver"
+                    ],
+                    "description": "User role (must be 'solver' to submit answer to the riddle)"
+                  },
+                  "answer": {
+                    "$ref": "#/components/schemas/Answer"
+                  }
+                },
+                "required": [
+                  "role",
+                  "answer"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Answer created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/account/{id}": {
+      "put": {
+        "description": "FR10: The user must be able to choose their role",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "User ID",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Role selection for the user",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "gamemaster",
+                      "solver"
+                    ],
+                    "description": "User role to assign"
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User role updated successfully"
+          },
+          "400": {
+            "description": "Invalid role or input"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        }
+      }
+    },
+    "/account/{id}/story/{story-id}/panel/{panel-id}": {
+      "get": {
+        "description": "FR13: The solver must be able to view the story panel by panel and FR27 The gamemaster must be able to browse every panel of the story",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "story-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "panel-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Panel retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Panel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden: Only gamemaster can view this Panel"
+          },
+          "404": {
+            "description": "Panel not found"
+          }
+        }
+      }
+    },
+    "/answer/{answer-id}": {
+      "put": {
+        "description": "FR14: The system must check if the answer to the riddle is correct",
+        "parameters": [
+          {
+            "name": "answer-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Checked answer successfully"
+          },
+          "304": {
+            "description": "Status of the Answer (correct or incorrect) is not modified"
+          }
+        }
+      }
+    },
+    "/account/{id}/story/{story-id}/riddle/{riddle-id}/hint/{hint-id}": {
+      "get": {
+        "description": "FR17: The solver must be able to ask for a hint",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "story-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "riddle-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "hint-id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hint received",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hint"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Hint not found"
+          }
+        }
+      }
+    },
+    "/account/{id}/invitation": {
+      "post": {
+        "description": "FR21: The gamemaster must be able to invite solvers",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Invitation object is created",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "gamemaster"
+                    ],
+                    "description": "User role (must be 'gamemaster' to create an invitation)"
+                  },
+                  "Invitation": {
+                    "$ref": "#/components/schemas/Invitation"
+                  }
+                },
+                "required": [
+                  "role",
+                  "Invitation"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Invitation created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Invitation"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    }
+  }
+}

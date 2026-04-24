@@ -1,0 +1,168 @@
+/* Riddle Options Page Styles */
+
+.riddle-options-page {
+  min-height: 100vh;
+  padding: var(--spacing-2xl) var(--spacing-md);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.riddle-options-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  color: white;
+}
+
+.riddle-options-header h1 {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+  color: white;
+}
+
+.riddle-options-subtitle {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.riddle-options-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto var(--spacing-xl);
+}
+
+.riddle-option-wrapper {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.riddle-option-wrapper:hover {
+  transform: translateY(-4px);
+}
+
+.riddle-option-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  min-height: 320px;
+  justify-content: space-between;
+}
+
+.riddle-option-card:hover {
+  box-shadow: var(--shadow-xl);
+}
+
+.riddle-option-wrapper.selected .riddle-option-card {
+  border: 3px solid var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.riddle-option-icon {
+  font-size: 3.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.riddle-option-title {
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.riddle-option-description {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+  font-size: 0.95rem;
+  min-height: 60px;
+}
+
+.riddle-option-button {
+  width: 100%;
+}
+
+.riddle-options-footer {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-xl);
+}
+
+.riddle-options-footer .btn-ghost {
+  background-color: white;
+  color: #333;
+  border: 2px solid white;
+  font-weight: 600;
+  padding: var(--spacing-md) var(--spacing-xl);
+  transition: all 0.3s ease;
+}
+
+.riddle-options-footer .btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: translateX(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .riddle-options-page {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .riddle-options-header h1 {
+    font-size: 2rem;
+  }
+
+  .riddle-options-subtitle {
+    font-size: 1rem;
+  }
+
+  .riddle-options-container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .riddle-option-card {
+    min-height: 280px;
+    padding: var(--spacing-lg);
+  }
+
+  .riddle-option-icon {
+    font-size: 2.5rem;
+  }
+
+  .riddle-option-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .riddle-options-page {
+    padding: var(--spacing-lg) var(--spacing-sm);
+  }
+
+  .riddle-options-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .riddle-option-icon {
+    font-size: 2rem;
+  }
+
+  .riddle-option-title {
+    font-size: 1.1rem;
+  }
+}

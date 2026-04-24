@@ -1,0 +1,94 @@
+/* StoryViewPage Styles */
+
+.story-view-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.story-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.panel-indicator {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.story-panel {
+  margin-bottom: 2rem;
+}
+
+.story-panel h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.panel-content {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--color-text);
+  margin-bottom: 2rem;
+}
+
+.riddle-section {
+  background: var(--color-gray-light);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.riddle-section h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.riddle-text {
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+}
+
+.answer-section {
+  margin-top: 1rem;
+}
+
+.answer-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.panel-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 768px) {
+  .story-view-page {
+    padding: 1rem;
+  }
+
+  .story-panel h2 {
+    font-size: 1.5rem;
+  }
+
+  .answer-actions {
+    flex-direction: column;
+  }
+
+  .panel-navigation {
+    flex-direction: column-reverse;
+  }
+}
